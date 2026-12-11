@@ -1,0 +1,1042 @@
+
+        /* ============ تنظیمات پایه ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Regular.woff2') format('woff2');
+            font-weight: normal;
+        }
+
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Bold.woff2') format('woff2');
+            font-weight: bold;
+        }
+
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: #eef2f7;
+            /* رنگ پس‌زمینه ملایم و هماهنگ */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============ منوی ناوبری ============ */
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .brand {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .navbar .brand i {
+            margin-left: 10px;
+        }
+
+        .navbar .menu {
+            display: flex;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .navbar .menu li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar .menu li a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .navbar .menu li a i {
+            font-size: 16px;
+        }
+
+        /* ============ فرم جستجو ============ */
+        .search-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 30px;
+            margin: 30px auto;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .search-box:hover {
+            transform: scale(1.01);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 40px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input::placeholder {
+            color: #aaa;
+        }
+
+        .search-box input:focus {
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .search-box button {
+            background: #fff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 16px;
+            color: #667eea;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .search-box button:hover {
+            background: #f0f0f0;
+            transform: scale(1.03);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero-section {
+            width: 85%;
+            max-width: 1200px;
+            margin: 20px auto 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 24px;
+            padding: 60px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+            animation: heroFloat 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(-20%, 10%) scale(1.2);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .hero-content .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #667eea;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 18px;
+        }
+
+        .hero-content .hero-badge i {
+            margin-left: 8px;
+            font-size: 12px;
+        }
+
+        .hero-content h1 {
+            color: #fff;
+            font-size: 38px;
+            font-weight: bold;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 550px;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 30px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .hero-buttons .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .hero-buttons .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 34px;
+            border-radius: 30px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 25px 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            flex-shrink: 0;
+        }
+
+        .hero-stats .stat-item {
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-stats .stat-item .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-stats .stat-item .stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+
+        /* ============ آخرین پست (کارت جداگانه) ============ */
+        .latest-post-card {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .latest-post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .latest-post-card .latest-side {
+            width: 25%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 25px;
+            font-size: 22px;
+            text-align: center;
+            position: relative;
+            min-height: 180px;
+        }
+
+        .latest-post-card .latest-side .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .latest-post-card .latest-side i {
+            font-size: 40px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .latest-post-card .latest-body {
+            flex: 1;
+            padding: 25px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .latest-post-card .latest-body h3 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .latest-post-card .latest-body h3 a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .latest-post-card .latest-body h3 a:hover {
+            color: #667eea;
+        }
+
+        .latest-post-card .latest-body .post-meta {
+            display: flex;
+            gap: 18px;
+            margin: 6px 0 10px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .latest-post-card .latest-body .post-meta i {
+            margin-left: 4px;
+        }
+
+        .latest-post-card .latest-body p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .latest-post-card .latest-body .btn-read {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 30px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            text-decoration: none;
+        }
+
+        .latest-post-card .latest-body .btn-read:hover {
+            transform: translateX(-4px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ============ بخش دسته‌بندی موضوعی ============ */
+        .category-section {
+            width: 85%;
+            max-width: 1200px;
+            margin: 30px auto 20px;
+        }
+
+        .category-section .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-section .section-title i {
+            color: #f5576c;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 18px 12px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: default;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            background: #fafafa;
+        }
+
+        .category-card i {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .category-card span {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .category-card small {
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        /* ============ بخش دو ستونی (پست‌ها + سایدبار) ============ */
+        .two-column-layout {
+            width: 85%;
+            max-width: 1200px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .main-posts .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .main-posts .section-title i {
+            color: #667eea;
+        }
+
+        .post-list-item {
+            display: flex;
+            gap: 18px;
+            background: white;
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            align-items: center;
+        }
+
+        .post-list-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+        }
+
+        /* کاورهای پست با ایموجی و رنگ‌بندی متنوع */
+        .post-list-item .post-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            flex-shrink: 0;
+            color: white;
+            font-weight: bold;
+        }
+
+        .post-cover.cover-blue {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+        .post-cover.cover-purple {
+            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+        }
+        .post-cover.cover-pink {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+        .post-cover.cover-green {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+        .post-cover.cover-orange {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+        .post-cover.cover-teal {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .post-cover.cover-red {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+        .post-cover.cover-dark {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+        }
+        .post-cover.cover-yellow {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+        }
+
+        .post-list-item .post-info {
+            flex: 1;
+        }
+
+        .post-list-item .post-info h3 {
+            font-size: 17px;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .post-list-item .post-info h3 a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .post-list-item .post-info h3 a:hover {
+            color: #667eea;
+        }
+
+        .post-list-item .post-info .post-excerpt {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-list-item .post-info .post-meta-sm {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .post-list-item .post-info .post-meta-sm i {
+            margin-left: 3px;
+        }
+
+        /* ===== ستون سایدبار ===== */
+        .sidebar-box {
+            background: white;
+            border-radius: 20px;
+            padding: 22px 22px 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.10);
+        }
+
+        .sidebar-box .box-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            color: #2c3e50;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-box .box-header i {
+            color: #667eea;
+        }
+
+        .sidebar-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-box ul li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 14px;
+            color: #444;
+            transition: all 0.2s;
+        }
+
+        .sidebar-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-box ul li:hover {
+            padding-right: 6px;
+            color: #000;
+        }
+
+        .sidebar-box ul li .badge-count {
+            background: #667eea;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .sidebar-box ul li .badge-writer {
+            background: #f093fb;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        /* ============ نظرات کاربران و فرم ارتباط ============ */
+        .interaction-section {
+            width: 85%;
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .comments-box,
+        .contact-box {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s;
+        }
+
+        .comments-box:hover,
+        .contact-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.10);
+        }
+
+        .comments-box .box-header,
+        .contact-box .box-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            color: #2c3e50;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 18px;
+        }
+
+        .comments-box .box-header i {
+            color: #f5576c;
+        }
+
+        .contact-box .box-header i {
+            color: #34a853;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .comment-item .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .comment-item .comment-content {
+            flex: 1;
+        }
+
+        .comment-item .comment-content .comment-user {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .comment-item .comment-content .comment-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 2px;
+        }
+
+        .comment-item .comment-content .comment-date {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        .contact-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-box form input,
+        .contact-box form textarea {
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #fafafa;
+            width: 100%;
+        }
+
+        .contact-box form input:focus,
+        .contact-box form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        .contact-box form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .contact-box form button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .contact-box form button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ============ فوتر ============ */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 50px 40px 30px;
+            margin-top: auto;
+            border-top: 4px solid #667eea;
+        }
+
+        footer .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        footer .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        footer .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        footer .footer-col h3 i {
+            margin-left: 10px;
+            color: #667eea;
+        }
+
+        footer .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        footer .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer .footer-col ul li {
+            color: rgba(255, 255, 255, 0.7);
+            padding: 8px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        footer .footer-col ul li:hover {
+            color: white;
+            padding-right: 8px;
+        }
+
+        footer .footer-col ul li i {
+            color: #667eea;
+            width: 20px;
+            font-size: 14px;
+        }
+
+        footer .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        footer .footer-bottom i {
+            color: #f5576c;
+        }
+
+        /* ============ واکنش‌گرا ============ */
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 30px;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-stats {
+                width: 100%;
+                justify-content: center;
+            }
+            .latest-post-card {
+                flex-direction: column;
+            }
+            .latest-post-card .latest-side {
+                width: 100%;
+                min-height: 120px;
+            }
+            .two-column-layout {
+                grid-template-columns: 1fr;
+            }
+            .interaction-section {
+                grid-template-columns: 1fr;
+            }
+            footer .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 20px;
+                gap: 10px;
+            }
+            .navbar .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3px;
+            }
+            .navbar .menu li a {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            .search-box {
+                flex-direction: column;
+                border-radius: 30px;
+                padding: 20px;
+                width: 90%;
+            }
+            .search-box input {
+                width: 100%;
+                text-align: center;
+            }
+            .search-box button {
+                width: 100%;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+                padding: 20px;
+            }
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            .post-list-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .post-list-item .post-cover {
+                width: 100%;
+                height: 120px;
+                border-radius: 12px;
+            }
+            footer .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 22px;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            .category-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+                  .category-card,
+            .category-card:hover,
+            .category-card:focus {
+                text-decoration: none;
+            }
+            .category-card,
+.category-card:hover,
+.category-card:focus,
+.category-card:active,
+.category-card i,
+.category-card span,
+.category-card small {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none;
+}
+
+.category-card::before,
+.category-card::after,
+.category-card span::before,
+.category-card span::after {
+    content: none !important;
+    display: none !important;
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+ صفحه ورود
+{% endblock title %}
+
+{% block content %}
+
+<style>
+    .container{
+        width: 40%;
+        margin: 40px auto;
+
+    }
+    input{
+        height: 30px;
+        border: 1px solid gray;
+        border-radius: 10px;
+        outline: none;
+        width: 200px;
+        margin-top: 20px;
+    }
+</style>
+    
+<div class="container">
+    {% if error %}
+        {{error}}
+        {% endif %}
+    <h1>به صفحه ورود خوش آمدید</h1>
+    <form method = 'post'>
+        {% csrf_token %}
+        <label for="">نام کاربری:</label>
+        <input type="text" name = 'username'>
+        <br><br>
+        <label for="">رمز عبور:</label>
+        <input type="password" name = 'password'>
+        <br><br>
+        <input type="submit" value="ورود" style="font-family: tahoma;">
+    </form>
+</div>
+{% endblock content %}

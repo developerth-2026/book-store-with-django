@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+  داشبرد مدیریتی نویسنده: {{user.username}}
+{% endblock title %}
+
+
+
+{% block content %}
+<h1>
+سلام آقا/خانم  🙂 {{user.first_name}} {{user.last_name}}. شما {{user_posts_count}} پست دارید و تعداد {{total_views}} ویو دارید.
+{% for post in user_posts  %}
+<h2>
+    <a href = '{% url "post_detail" post.slug %}'> 
+        {{post.title}}
+    </a>
+ </h2>
+{% endfor %}
+</h1>
+{% endblock content %}

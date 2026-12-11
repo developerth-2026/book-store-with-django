@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}
+ صفحه ورود
+{% endblock title %}
+
+{% block content %}    
+<div class="container">
+    {% if error %}
+        {{error}}
+        {% endif %}
+    <h1>به صفحه post خوش آمدید</h1>
+    <form method = 'post'>
+        {% csrf_token %}
+        {{form}}
+        <input type="submit" value="save" style="font-family: tahoma;">
+    </form>
+</div>
+{% endblock content %}

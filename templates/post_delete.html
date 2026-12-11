@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>آیا مطمئن هستید؟</h2>
+<p>پست "{{ post.title }}" حذف شود؟</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">بله، حذف کن</button>
+    <a href="{% url 'post_detail' post.id %}">انصراف</a>
+</form>
+{% endblock %}

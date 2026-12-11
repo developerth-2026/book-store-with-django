@@ -1,0 +1,11 @@
+asgiref==3.12.1
+click==8.1.7
+colorama==0.4.6
+Django==6.1.1
+django-jalali==7.4.0
+django-num2fa==1.0.3
+jalali_core==1.0.0
+jdatetime==6.1.0
+num2fa==2.0.1
+sqlparse==0.6.0
+tzdata==2026.3

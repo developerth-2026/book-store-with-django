@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه یافت نشد | BaniLearn</title>
+    <!-- Font Awesome برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============ تنظیمات پایه ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Regular.woff2') format('woff2');
+            font-weight: normal;
+        }
+
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Bold.woff2') format('woff2');
+            font-weight: bold;
+        }
+
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============ منوی ناوبری ============ */
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .brand {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .navbar .brand i {
+            margin-left: 10px;
+        }
+
+        .navbar .menu {
+            display: flex;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .navbar .menu li a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar .menu li a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .navbar .menu li a i {
+            font-size: 16px;
+        }
+
+
+        /* ============ بخش ۴۰۴ ============ */
+        .notfound-container {
+            width: 85%;
+            max-width: 800px;
+            margin: 20px auto 50px;
+            background: white;
+            border-radius: 24px;
+            padding: 60px 50px 55px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notfound-container:hover {
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+        }
+
+        /* افکت پس‌زمینه */
+        .notfound-container::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -30%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+            animation: floatBg 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatBg {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(-10%, 15%) scale(1.1);
+            }
+        }
+
+        .notfound-container>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== کد خطا ===== */
+        .error-code {
+            font-size: 120px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+            position: relative;
+        }
+
+        .error-code .fa-rotate {
+            -webkit-text-fill-color: initial;
+            color: #f093fb;
+            font-size: 50px;
+            margin: 0 10px;
+            display: inline-block;
+            animation: rotateIcon 4s linear infinite;
+        }
+
+        @keyframes rotateIcon {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== آیکون ===== */
+        .error-icon {
+            font-size: 70px;
+            color: #f093fb;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .error-icon i {
+            animation: bounceIcon 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceIcon {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* ===== عنوان ===== */
+        .notfound-container h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+
+        .notfound-container p {
+            color: #777;
+            font-size: 17px;
+            line-height: 2;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        /* ===== دکمه‌ها ===== */
+        .notfound-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .notfound-actions .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Vazir', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .notfound-actions .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .notfound-actions .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .notfound-actions .btn-secondary {
+            background: #e8ecf1;
+            color: #2c3e50;
+        }
+
+        .notfound-actions .btn-secondary:hover {
+            background: #d5dbe3;
+            transform: translateY(-3px);
+        }
+
+        /* ===== پیشنهادات ===== */
+        .suggestions-section {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .suggestions-section .suggest-title {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .suggestions-section .suggest-title i {
+            color: #667eea;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .suggestions-grid .suggest-item {
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .suggestions-grid .suggest-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .suggestions-grid .suggest-item i {
+            font-size: 16px;
+        }
+
+        /* ============ فوتر ============ */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 50px 40px 30px;
+            margin-top: auto;
+            border-top: 4px solid #667eea;
+        }
+
+        footer .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        footer .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        footer .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        footer .footer-col h3 i {
+            margin-left: 10px;
+            color: #667eea;
+        }
+
+        footer .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        footer .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer .footer-col ul li {
+            color: rgba(255, 255, 255, 0.7);
+            padding: 8px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        footer .footer-col ul li:hover {
+            color: white;
+            padding-right: 8px;
+        }
+
+        footer .footer-col ul li i {
+            color: #667eea;
+            width: 20px;
+            font-size: 14px;
+        }
+
+        footer .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        footer .footer-bottom i {
+            color: #f5576c;
+        }
+
+        /* ============ واکنش‌گرا ============ */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 20px;
+                gap: 10px;
+            }
+            .navbar .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3px;
+            }
+            .navbar .menu li a {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            .search-box {
+                flex-direction: column;
+                border-radius: 30px;
+                padding: 20px;
+                width: 90%;
+            }
+            .search-box input {
+                width: 100%;
+                text-align: center;
+            }
+            .search-box button {
+                width: 100%;
+                justify-content: center;
+            }
+            .notfound-container {
+                padding: 40px 25px 35px;
+                margin: 15px auto 30px;
+            }
+            .error-code {
+                font-size: 80px;
+                letter-spacing: 4px;
+            }
+            .error-code .fa-rotate {
+                font-size: 35px;
+            }
+            .notfound-container h1 {
+                font-size: 26px;
+            }
+            .notfound-container p {
+                font-size: 15px;
+            }
+            .notfound-actions .btn {
+                padding: 12px 24px;
+                font-size: 14px;
+                width: 100%;
+                justify-content: center;
+            }
+            .suggestions-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            footer .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 60px;
+            }
+            .error-code .fa-rotate {
+                font-size: 28px;
+            }
+            .error-icon {
+                font-size: 50px;
+            }
+            .notfound-container h1 {
+                font-size: 22px;
+            }
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ منوی ناوبری ============ -->
+    <nav class="navbar">
+        <div class="brand">
+            <i class="fas fa-graduation-cap"></i>
+            BaniLearn
+        </div>
+        <ul class="menu">
+            <li><a href="#"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+            <li><a href="#"><i class="fas fa-archive"></i> آرشیو مطالب</a></li>
+            <li><a href="#"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+            <li><a href="#"><i class="fas fa-envelope"></i> ارتباط با ما</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============ بخش ۴۰۴ ============ -->
+    <div class="notfound-container">
+
+        <!-- کد خطا -->
+        <div class="error-code">
+            ۴
+            <i class="fas fa-rotate fa-rotate"></i>
+            ۴
+        </div>
+
+        <!-- آیکون -->
+        <span class="error-icon">
+            <i class="fas fa-face-frown"></i>
+        </span>
+
+        <!-- عنوان -->
+        <h1>صفحه‌ای که به دنبال آن بودید یافت نشد!</h1>
+
+        <p>
+            متأسفیم، اما صفحه‌ای که درخواست کرده‌اید وجود ندارد یا به آدرس دیگری منتقل شده است.
+            لطفاً آدرس را بررسی کنید یا از طریق لینک‌های زیر به بخش‌های دیگر سایت بروید.
+        </p>
+
+        <!-- دکمه‌ها -->
+        <div class="notfound-actions">
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-home"></i>
+                بازگشت به صفحه اصلی
+            </a>
+            <a href="#" class="btn btn-secondary">
+                <i class="fas fa-arrow-right"></i>
+                 آرشیو پست ها  
+            </a>
+        </div>
+
+        <!-- پیشنهادات -->
+        <div class="suggestions-section">
+            <div class="suggest-title">
+                <i class="fas fa-lightbulb"></i>
+                شاید این صفحات مورد علاقه شما باشند
+            </div>
+            <div class="suggestions-grid">
+                <a href="#" class="suggest-item">
+                    <i class="fas fa-newspaper"></i> آخرین مطالب
+                </a>
+                <a href="#" class="suggest-item">
+                    <i class="fas fa-tags"></i> دسته‌بندی‌ها
+                </a>
+                <a href="#" class="suggest-item">
+                    <i class="fas fa-user-tie"></i> نویسندگان
+                </a>
+                <a href="#" class="suggest-item">
+                    <i class="fas fa-graduation-cap"></i> دوره‌ها
+                </a>
+                <a href="#" class="suggest-item">
+                    <i class="fas fa-info-circle"></i> درباره ما
+                </a>
+                <a href="#" class="suggest-item">
+                    <i class="fas fa-envelope"></i> ارتباط با ما
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============ فوتر ============ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3><i class="fas fa-info-circle"></i> درباره سایت</h3>
+                <p>
+                    این سایت با تکنولوژی جنگو ساخته شده تا بهترین تجربه یادگیری را
+                    برای علاقه‌مندان به برنامه‌نویسی فراهم کند.
+                    <br><br>
+                    <i class="fas fa-heart" style="color:#f5576c;"></i>
+                    با ما همراه باشید!
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3><i class="fas fa-link"></i> لینک‌های مفید</h3>
+                <ul>
+                    <li><i class="fas fa-chevron-left"></i> صفحه اصلی</li>
+                    <li><i class="fas fa-chevron-left"></i> آرشیو اخبار</li>
+                    <li><i class="fas fa-chevron-left"></i> دوره‌های برنامه‌نویسی</li>
+                    <li><i class="fas fa-chevron-left"></i> دوره‌های آموزشی</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3><i class="fas fa-address-card"></i> ارتباط با من</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> ۰۹۲۵۳۴۵۶۷۸۹</li>
+                    <li><i class="fas fa-envelope"></i> mrezaei@yahoo.com</li>
+                    <li><i class="fas fa-phone-alt"></i> ۲۲۴۲۵۳</li>
+                    <li><i class="fab fa-telegram"></i> @mrezaei</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <i class="fas fa-copyright"></i> ۲۰۲۶ تمامی حقوق محفوظ است.
+            ساخته شده با <i class="fas fa-heart" style="color:#f5576c;"></i> و جنگو
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+صفحه جستجوی {{q}}
+{% endblock title %}
+
+
+
+{% block content %}
+
+<h1>شما دنبال ✔{{q}}✔ بودید.</h1> 
+<hr>
+{% for re in result  %}
+    <a href = '{% url "post_detail" re.slug %}'>
+        <h2>{{re.title}}</h2>
+    </a>
+    <hr>
+{% empty%}
+    <h2>پستی پیدا نشد</h2>
+    
+{% endfor %}
+
+    
+{% endblock content %}

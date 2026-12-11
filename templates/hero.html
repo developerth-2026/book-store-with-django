@@ -1,0 +1,36 @@
+    {% load num2fa %}
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> پلتفرم آموزشی برتر
+            </div>
+            <h1>
+                به <span>بانیلرن</span> خوش آمدید
+            </h1>
+            <p>
+                بزرگترین مرجع آموزش برنامه‌نویسی و فناوری اطلاعات در ایران. با دوره‌های تخصصی، مقالات به‌روز و جامعه‌ای پویا، مسیر یادگیری را برای شما هموار می‌کنیم.
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">
+                    <i class="fas fa-play"></i> شروع یادگیری
+                </a>
+                <a href="#" class="btn-secondary">
+                    <i class="fas fa-info-circle"></i> بیشتر بدانید
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">{{total_posts|fa_numbers}}</div>
+                <div class="stat-label">مقاله آموزشی</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ total_views|fa_numbers}}</div>
+                <div class="stat-label">نظرات کاربران </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{total_authors|fa_numbers}}</div>
+                <div class="stat-label">نویسندگان</div>
+            </div>
+        </div>
+    </section>

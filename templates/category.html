@@ -1,0 +1,19 @@
+     {% load num2fa %}
+
+<section class="category-section">
+    <div class="section-title">
+        <i class="fas fa-tags"></i>
+        دسته‌بندی موضوعی
+    </div>
+    <div class="category-grid">
+        {% for category in categories %}
+        <a href="text-decoration-none {% url 'category_detail' category.slug %}" class="category-card">
+            <i class="text-decoration-none {{ category.icon }}" style="color: {{ category.color }}"></i>
+            <span class = 'text-decoration-none'>{{ category.name }}</span>
+            <small>{{ category.post_count|fa_numbers }} مطلب</small>
+        </a>
+        {% empty %}
+        <p>هنوز دسته‌بندی‌ای ثبت نشده.</p>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}{% endblock title %}
+    </title>
+    <!-- Font Awesome برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static "css/style.css" %}">
+
+</head>
+
+<body>
+
+    <!-- ============ منوی ناوبری ============ -->
+    <nav class="navbar">
+        <div class="brand">
+            <i class="fas fa-graduation-cap"></i>
+            BaniLearn
+        </div>
+        <ul class="menu">
+            <li><a href="{% url "home" %}"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+            <li><a href="#"><i class="fas fa-archive"></i> آرشیو مطالب</a></li>
+            <li><a href="#"><i class="fas fa-info-circle"></i> درباره من</a></li>
+            <li><a href="#"><i class="fas fa-envelope"></i> ارتباط با من</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="#"><i class="fas fa-info-circle"></i>Welcome {{user.username}}</a></li>
+            <li><a href="{% url 'new' %}"><i class="fas fa-info-circle"></i>post</a></li>
+            <li><a href="{% url 'user_logout' %}"><i class="fas fa-envelope"></i> Log out</a></li>
+            <li><a href="{% url 'cart_detail' %}"><i class="fas fa-envelope"></i> cart </a></li>
+            {% else %}
+            <li><a href="{% url 'register' %}"><i class="fas fa-info-circle"></i> sign up</a></li>
+            <li><a href="{% url 'user_login' %}"><i class="fas fa-envelope"></i>log in</a></li>
+
+            {% endif %}
+        </ul>
+    </nav>
+
+    {% block content %}
+
+ 
+
+
+    {% endblock content %}
+    <!-- ============ فوتر ============ -->
+    <footer>
+        <div class="footer-grid">
+            <!-- ستون اول: درباره سایت -->
+            <div class="footer-col">
+                <h3><i class="fas fa-info-circle"></i> درباره سایت</h3>
+                <p>
+                    این سایت با تکنولوژی جنگو ساخته شده تا بهترین تجربه یادگیری را
+                    برای علاقه‌مندان به برنامه‌نویسی فراهم کند.
+                    <br><br>
+                    <i class="fas fa-heart" style="color:#f5576c;"></i>
+                    با ما همراه باشید!
+                </p>
+            </div>
+
+            <!-- ستون دوم: لینک‌های مفید -->
+            <div class="footer-col">
+                <h3><i class="fas fa-link"></i> لینک‌های مفید</h3>
+                <ul>
+                    <li><i class="fas fa-chevron-left"></i> صفحه اصلی</li>
+                    <li><i class="fas fa-chevron-left"></i> آرشیو اخبار</li>
+                    <li><i class="fas fa-chevron-left"></i> دوره‌های برنامه‌نویسی</li>
+                    <li><i class="fas fa-chevron-left"></i> دوره‌های آموزشی</li>
+                </ul>
+            </div>
+
+            <!-- ستون سوم: ارتباط با من -->
+            <div class="footer-col">
+                <h3><i class="fas fa-address-card"></i> ارتباط با من</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> ۰۹۲۵۳۴۵۶۷۸۹</li>
+                    <li><i class="fas fa-envelope"></i> mrezaei@yahoo.com</li>
+                    <li><i class="fas fa-phone-alt"></i> ۲۲۴۲۵۳</li>
+                    <li><i class="fab fa-telegram"></i> @mrezaei</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <i class="fas fa-copyright"></i> ۲۰۲۶ تمامی حقوق محفوظ است.
+            ساخته شده با <i class="fas fa-heart" style="color:#f5576c;"></i> و جنگو
+        </div>
+    </footer>
+
+</body>
+
+</html>

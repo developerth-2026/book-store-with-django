@@ -1,0 +1,468 @@
+{% extends "base.html" %}
+
+{% block title %}
+سبد خرید من
+{% endblock title %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* ============ فونت ============ */
+    @font-face {
+        font-family: 'Vazir';
+        src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Regular.woff2') format('woff2');
+        font-weight: normal;
+    }
+
+    @font-face {
+        font-family: 'Vazir';
+        src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir-Bold.woff2') format('woff2');
+        font-weight: bold;
+    }
+
+    .cart-page,
+    .cart-page * {
+        box-sizing: border-box;
+        font-family: 'Vazir', sans-serif;
+    }
+
+    /* ============ کارت اصلی ============ */
+    .cart-page {
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .10);
+        overflow: hidden;
+    }
+
+    /* ============ هدر ============ */
+    .cart-header {
+        padding: 28px 35px;
+        color: #fff;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .cart-header h1 {
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .cart-header p {
+        font-size: 13px;
+        opacity: .85;
+        margin-top: 4px;
+    }
+
+    .cart-count {
+        background: rgba(255, 255, 255, .2);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, .25);
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    /* ============ بدنه ============ */
+    .cart-body { padding: 25px 35px 30px; }
+
+    /* ============ جدول ============ */
+    .cart-table-wrap { overflow-x: auto; }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+    .cart-table thead th {
+        color: #888;
+        font-size: 13px;
+        font-weight: normal;
+        padding: 0 12px 4px;
+        text-align: center;
+    }
+
+    .cart-table thead th:first-child { text-align: right; }
+
+    .cart-table tbody tr {
+        background: #f8f9fa;
+        transition: background .3s, transform .3s;
+    }
+
+    .cart-table tbody tr:hover {
+        background: #f0f2ff;
+        transform: translateY(-2px);
+    }
+
+    .cart-table td {
+        padding: 14px 12px;
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .cart-table td:first-child {
+        border-radius: 0 14px 14px 0;
+        text-align: right;
+    }
+
+    .cart-table td:last-child { border-radius: 14px 0 0 14px; }
+
+    .product-name {
+        font-weight: bold;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .product-name .thumb {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .price { white-space: nowrap; }
+
+    .quantity {
+        display: inline-block;
+        min-width: 34px;
+        background: #fff;
+        border: 2px solid #e8ecf1;
+        color: #2c3e50;
+        font-weight: bold;
+        padding: 3px 10px;
+        border-radius: 30px;
+    }
+
+    .subtotal {
+        color: #00a383;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    /* ============ دکمه‌ها ============ */
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .actions form { margin: 0; }
+
+    .btn {
+        border: none;
+        border-radius: 30px;
+        padding: 9px 16px;
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+        transition: all .3s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-increase { background: #e3e8ff; color: #4a5bd4; }
+    .btn-increase:hover { box-shadow: 0 6px 18px rgba(102, 126, 234, .3); }
+
+    .btn-decrease { background: #fff4d6; color: #b7791f; }
+    .btn-decrease:hover { box-shadow: 0 6px 18px rgba(183, 121, 31, .25); }
+
+    .btn-remove { background: #ffe3e3; color: #d63031; }
+    .btn-remove:hover { box-shadow: 0 6px 18px rgba(214, 48, 49, .25); }
+
+    .btn-back { background: #e8ecf1; color: #2c3e50; }
+    .btn-back:hover { background: #d5dbe3; transform: translateX(3px); }
+
+    .btn-shop {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        padding: 12px 30px;
+        font-size: 15px;
+    }
+
+    .btn-shop:hover { box-shadow: 0 10px 30px rgba(102, 126, 234, .4); }
+
+    /* ============ خلاصه سفارش ============ */
+    .cart-footer {
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+        padding-top: 22px;
+        border-top: 2px solid #f0f0f0;
+    }
+
+    .summary {
+        flex: 1;
+        min-width: 260px;
+        max-width: 360px;
+        background: #f8f9fa;
+        border-radius: 16px;
+        padding: 18px 22px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #888;
+        font-size: 14px;
+    }
+
+    .summary-total {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed #d5dbe3;
+        color: #2c3e50;
+        font-size: 17px;
+        font-weight: bold;
+    }
+
+    .summary-total .amount { color: #667eea; }
+
+    .footer-actions {
+        display: flex;
+        align-items: flex-end;
+    }
+
+    /* ============ سبد خالی ============ */
+    .empty-cart {
+        text-align: center;
+        padding: 55px 15px 45px;
+    }
+
+    .empty-cart .icon {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 12px 30px rgba(102, 126, 234, .35);
+    }
+
+    .empty-cart h2 {
+        color: #2c3e50;
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    .empty-cart p {
+        color: #888;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    /* ============ ریسپانسیو ============ */
+    @media (max-width: 680px) {
+        .cart-header { padding: 22px 20px; }
+        .cart-header h1 { font-size: 20px; }
+        .cart-body { padding: 18px 15px 25px; }
+
+        .cart-table thead { display: none; }
+
+        .cart-table,
+        .cart-table tbody,
+        .cart-table tr,
+        .cart-table td { display: block; width: 100%; }
+
+        .cart-table tbody tr {
+            margin-bottom: 12px;
+            padding: 12px 15px;
+            border-radius: 16px;
+        }
+
+        .cart-table td,
+        .cart-table td:first-child,
+        .cart-table td:last-child {
+            border-radius: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            text-align: right;
+        }
+
+        .cart-table td[data-label]::before {
+            content: attr(data-label);
+            color: #999;
+            font-size: 12px;
+        }
+
+        .cart-table td.product-cell {
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #d5dbe3;
+        }
+
+        .cart-table td.product-cell::before { display: none; }
+
+        .cart-table td.actions-cell { padding-top: 12px; }
+        .actions { width: 100%; }
+        .actions form { flex: 1; }
+        .actions .btn { width: 100%; justify-content: center; padding: 9px 8px; }
+
+        .summary { max-width: 100%; }
+        .footer-actions { width: 100%; }
+        .footer-actions .btn { width: 100%; justify-content: center; }
+    }
+</style>
+
+<div class="cart-page">
+
+    <!-- ===== هدر ===== -->
+    <div class="cart-header">
+        <div>
+            <h1>سبد خرید من</h1>
+            <p>محصولات انتخاب‌شده‌ات را اینجا مدیریت کن.</p>
+        </div>
+        {% if posts_in_cart %}
+        <span class="cart-count">{{ posts_in_cart|length }} محصول</span>
+        {% endif %}
+    </div>
+
+    <div class="cart-body">
+
+        {% if posts_in_cart %}
+
+        <!-- ===== جدول محصولات ===== -->
+        <div class="cart-table-wrap">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>محصول</th>
+                        <th>قیمت واحد</th>
+                        <th>تعداد</th>
+                        <th>مبلغ محصول</th>
+                        <th>مدیریت</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in posts_in_cart %}
+                    <tr>
+                        <td class="product-cell">
+                            <div class="product-name">
+                                <span class="thumb"><i class="fas fa-box"></i></span>
+                                {{ item.post.title }}
+                            </div>
+                        </td>
+
+                        <td class="price" data-label="قیمت واحد">
+                            {{ item.post.price|floatformat:0 }} تومان
+                        </td>
+
+                        <td data-label="تعداد">
+                            <span class="quantity">{{ item.quantity }}</span>
+                        </td>
+
+                        <td class="subtotal" data-label="مبلغ محصول">
+                            {{ item.subtotal|floatformat:0 }} تومان
+                        </td>
+
+                        <td class="actions-cell">
+                            <div class="actions">
+
+                                <!-- افزایش یک واحد -->
+                                <form method="post" action="{% url 'add_one_to_cart' item.post.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-increase">
+                                        <i class="fas fa-plus"></i> یک عدد
+                                    </button>
+                                </form>
+
+                                <!-- کاهش یک واحد -->
+                                <form method="post" action="{% url 'remove_one_from_cart' item.post.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-decrease">
+                                        <i class="fas fa-minus"></i> یک عدد
+                                    </button>
+                                </form>
+
+                                <!-- حذف کامل -->
+                                <form method="post" action="{% url 'remove_from_cart' item.post.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-remove">
+                                        <i class="fas fa-trash-alt"></i> حذف
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== خلاصه و ادامه خرید ===== -->
+        <div class="cart-footer">
+            <div class="summary">
+                <div class="summary-row">
+                    <span>تعداد ردیف‌های محصول:</span>
+                    <span>{{ posts_in_cart|length }}</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>مبلغ کل:</span>
+                    <span class="amount">{{ total_price|floatformat:0 }} تومان</span>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <a href="{% url 'checkout' %}" class="btn btn-back">
+                    <i class="fas fa-arrow-right"></i>
+                    ادامه خرید
+                </a>
+            </div>
+        </div>
+
+        {% else %}
+
+        <!-- ===== سبد خالی ===== -->
+        <div class="empty-cart">
+            <div class="icon"><i class="fas fa-shopping-basket"></i></div>
+            <h2>سبد خریدت خالی است!</h2>
+            <p>هنوز محصولی به سبد خریدت اضافه نکرده‌ای.</p>
+
+            <a href="{% url 'home' %}" class="btn btn-shop">
+                <i class="fas fa-store"></i>
+                مشاهده محصولات
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock title %}
+
+{% block content %}
+    <h2>{{ category.name }}</h2>
+
+    {% for post in posts %}
+        <div>
+            <h3><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3>
+            <p>{{ post.content|truncatewords:30 }}</p>
+        </div>
+    {% empty %}
+        <p>هنوز مطلبی توی این دسته نیست.</p>
+    {% endfor %}
+{% endblock content %}

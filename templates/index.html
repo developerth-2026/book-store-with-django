@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load jformat %}
+{% load num2fa %}
+
+
+{% block title %}
+بانی لرن | BaniLearn
+{% endblock title %}
+
+
+
+{% block content %}
+
+    <!-- ============ فرم جستجو ============ -->
+    {% include "search.html" %}
+
+    <!-- ============ HERO SECTION ============ -->
+    {% include "hero.html" %}
+
+    <!-- ============ آخرین پست (کارت جداگانه) ============ -->
+    {% include "latest_post.html" %}
+
+    <!-- ============ دسته‌بندی موضوعی ============ -->
+    {% include "category.html" %}
+
+    <!-- ============ بخش دو ستونی (پست‌ها + سایدبار) ============ -->
+    <div class="two-column-layout">
+
+        <!-- ===== ستون اصلی: لیست پست‌ها با کاور ===== -->
+        <div class="main-posts">
+            <div class="section-title">
+                <i class="fas fa-newspaper"></i>
+                جدیدترین مطالب
+            </div>
+            {% for post in posts  %}
+            <!-- آیتم پست ۱ -->
+            <div class="post-list-item">
+                <div class="post-cover cover-teal">{{post.icon}}</div>
+                <div class="post-info">
+                    <h3><a href="{% url "post_detail" post.slug %}">{{post.title}}</a></h3>
+                    <div class="post-excerpt"> {{post.content|truncatewords:30}} </div>
+                    <div class="post-meta-sm">
+                        <span><i class="fas fa-calendar-alt"></i> {{post.date_update|jformat:"%Y/%m/%d"|fa_numbers}} </span>
+                        <span><i class="fas fa-eye"></i> {{post.views|fa_numbers}} بازدید</span>
+                        <span><i class="fas fa-user"></i> {{post.author.first_name}} {{post.author.last_name}} </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ===== ستون سایدبار ===== -->
+        <div class="sidebar-wrapper">
+
+            <!-- برترین نویسندگان -->
+            <div class="sidebar-box">
+                <div class="box-header">
+                    <i class="fas fa-user-tie"></i>
+                   
+                    <span>برترین نویسندگان</span>
+               
+                </div>
+                <ul>
+                    {% for author in top_authors  %}
+                    <li>
+                        <a href = '{% url "profile" author.id %}'><span>{{author.first_name}} {{author.last_name}} </span> </a>
+                        <span class="badge-writer">{{author.post_count|fa_numbers}} مقاله</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- برترین مقالات -->
+            <div class="sidebar-box">
+                <div class="box-header">
+                    <i class="fas fa-fire"></i>
+                    <span>برترین مقالات</span>
+                </div>
+                <ul>
+                    <li><span>آموزش جنگو – قسمت اول</span> <span class="badge-count">۱۵۰ بازدید</span></li>
+                    <li><span>مقدمه‌ای بر یادگیری ماشین</span> <span class="badge-count">۱۳۲ بازدید</span></li>
+                    <li><span>راه‌اندازی وب‌سرور با جنگو</span> <span class="badge-count">۱۲۴ بازدید</span></li>
+                    <li><span>API چیست و چگونه کار می‌کند؟</span> <span class="badge-count">۱۱۰ بازدید</span></li>
+                    <li><span>داستان جنگو؛ از ۰ تا ۱۰۰</span> <span class="badge-count">۹۸ بازدید</span></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ نظرات کاربران و فرم ارتباط با نویسنده ============ -->
+    <div class="interaction-section">
+        <!-- نظرات کاربران -->
+        <div class="comments-box">
+            <div class="box-header">
+                <i class="fas fa-comments"></i>
+                <span>نظرات کاربران</span>
+            </div>
+            {% for msg in messages  %}
+            <div class="comment-item">
+                <div class="avatar">{{msg.name|first}}</div>
+                <div class="comment-content">
+                    <div class="comment-user">{{msg.name}} </div>
+                    <div class="comment-text">{{msg.message}}</div>
+                    <div class="comment-date">{{msg.at_created|timesince}} </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+
+        </div>
+
+        <!-- فرم ارتباط با نویسنده -->
+        <div class="contact-box">
+            <div class="box-header">
+                <i class="fas fa-pen-fancy"></i>
+                <span>ارتباط با نویسنده</span>
+            </div>
+            <form method = 'post'>
+                {% csrf_token %}
+                <input type="text" placeholder="نام و نام خانوادگی" required name = 'name'>
+                <input type="email" placeholder="ایمیل (اختیاری)" name = 'email'>
+                <input type="text" placeholder="موضوع پیام" name = 'subject'>
+                <textarea placeholder="متن پیام شما ..." required name = 'message'></textarea>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> ارسال پیام
+                </button>
+            </form>
+        </div>
+    </div>
+
+    
+{% endblock content %}
+
+
